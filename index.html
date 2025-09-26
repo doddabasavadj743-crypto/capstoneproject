@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PGRKAM - Punjab Government Employment Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .card {
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .stat-card {
+            border-left: 4px solid #0d6efd;
+        }
+        .sidebar {
+            background-color: #f8f9fa;
+            min-height: calc(100vh - 56px);
+            padding-top: 20px;
+        }
+        .sidebar .nav-link {
+            color: #495057;
+            border-radius: 4px;
+            margin-bottom: 5px;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: #e9ecef;
+            color: #0d6efd;
+        }
+        .filter-section {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .job-header {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .apply-section {
+            background-color: #e9f7ef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+        }
+        .backend-console {
+            background-color: #212529;
+            color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .backend-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showView('home')">PGRKAM</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showView('jobs')">Job Opportunities</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showView('about')">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showView('contact')">Contact</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav" id="userNav">
+                    <!-- Dynamically populated based on login status -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home View -->
+    <div id="homeView" class="view-section active">
+        <div class="hero-section">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Punjab Government Employment Portal</h1>
+                <p class="lead">Connecting job seekers with opportunities across Punjab</p>
+                <div class="mt-4">
+                    <a href="#" onclick="showView('jobs')" class="btn btn-primary btn-lg me-3">Browse Jobs</a>
+                    <a href="#" onclick="showView('register')" class="btn btn-outline-light btn-lg">Register Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="container my-5">
+            <h2 class="text-center mb-5">Featured Job Opportunities</h2>
+            <div class="row" id="featuredJobs">
+                <!-- Dynamically populated -->
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="#" onclick="showView('jobs')" class="btn btn-primary">View All Opportunities</a>
+            </div>
+        </div>
+
+        <div class="bg-light py-5">
+            <div class="container">
+                <h2 class="text-center mb-4">How PGRKAM Works</h2>
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-person-plus-fill fs-1 text-primary"></i>
+                        </div>
+                        <h4>1. Register</h4>
+                        <p>Create your account as a job seeker or employer</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-search fs-1 text-primary"></i>
+                        </div>
+                        <h4>2. Find Opportunities</h4>
+                        <p>Browse through thousands of job listings across Punjab</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-check-circle-fill fs-1 text-primary"></i>
+                        </div>
+                        <h4>3. Apply & Connect</h4>
+                        <p>Apply for jobs and connect with employers directly</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login View -->
+    <div id="loginView" class="view-section">
+        <div class="container" style="padding-top: 50px;">
+            <div class="form-container">
+                <div class="login-header bg-primary text-white p-4 rounded-top">
+                    <h3 class="text-center">Login to PGRKAM</h3>
+                    <p class="text-center mb-0">Punjab Government Employment Portal</p>
+                </div>
+                <div class="p-4">
+                    <div id="loginError" class="alert alert-danger" style="display: none;"></div>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </div>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p>Don't have an account? <a href="#" onclick="showView('register')">Register</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register View -->
+    <div id="registerView" class="view-section">
+        <div class="container" style="padding-top: 50px;">
+            <div class="form-container">
+                <h2 class="text-center mb-4">Register for PGRKAM</h2>
+                <p class="text-center text-muted mb-4">Punjab Government Employment Portal</p>
+                
+                <div id="registerError" class="alert alert-danger" style="display: none;"></div>
+                
+                <form id="registerForm">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Register As</label>
+                        <select class="form-select" id="role" required>
+                            <option value="">Select your role</option>
+                            <option value="jobseeker">Job Seeker</option>
+                            <option value="employer">Employer</option>
+                        </select>
+                    </div>
+                    
+                    <div id="employerFields" class="mb-3" style="display: none;">
+                        <label for="organization" class="form-label">Organization Name</label>
+                        <input type="text" class="form-control" id="organization">
+                    </div>
+                    
+                    <div id="jobseekerFields" class="mb-3" style="display: none;">
+                        <label for="skills" class="form-label">Skills (comma separated)</label>
+                        <input type="text" class="form-control" id="skills" placeholder="e.g., JavaScript, Accounting, Teaching">
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="button" class="btn btn-secondary" onclick="showView('home')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <p>Already have an account? <a href="#" onclick="showView('login')">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Jobs View -->
+    <div id="jobsView" class="view-section">
+        <div class="container my-4">
+            <h1 class="mb-4">Job Opportunities in Punjab</h1>
+            
+            <div class="filter-section">
+                <h5>Filter Jobs</h5>
+                <form id="jobFilterForm">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="location">
+                        </div>
+                        <div class="col-md-3">
+                            <label for="sector" class="form-label">Sector</label>
+                            <select class="form-select" id="sector">
+                                <option value="">All Sectors</option>
+                                <option value="Government">Government</option>
+                                <option value="Private">Private</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Agriculture">Agriculture</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="experience" class="form-label">Experience Level</label>
+                            <select class="form-select" id="experience">
+                                <option value="">All Levels</option>
+                                <option value="Entry Level">Entry Level</option>
+                                <option value="Mid Level">Mid Level</option>
+                                <option value="Senior Level">Senior Level</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">Apply Filters</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <p class="mb-0" id="jobCount">0 job opportunities found</p>
+                <div id="postJobBtn" style="display: none;">
+                    <a href="#" onclick="showView('post-job')" class="btn btn-success">Post a Job</a>
+                </div>
+            </div>
+            
+            <div id="jobsList" class="row">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Job Details View -->
+    <div id="jobDetailsView" class="view-section">
+        <div class="container my-4">
+            <div id="jobDetailsContent">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboardView" class="view-section">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-2 sidebar">
+                    <ul class="nav flex-column" id="dashboardSidebar">
+                        <!-- Dynamically populated based on user role -->
+                    </ul>
+                </div>
+                
+                <div class="col-md-10 p-4">
+                    <div id="dashboardContent">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Job View -->
+    <div id="postJobView" class="view-section">
+        <div class="container" style="padding-top: 50px;">
+            <div class="form-container">
+                <h2 class="mb-4">Post a New Job</h2>
+                
+                <form id="postJobForm">
+                    <div class="mb-3">
+                        <label for="jobTitle" class="form-label">Job Title</label>
+                        <input type="text" class="form-control" id="jobTitle" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="jobDescription" class="form-label">Job Description</label>
+                        <textarea class="form-control" id="jobDescription" rows="5" required></textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="jobLocation" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="jobLocation" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="jobSector" class="form-label">Sector</label>
+                            <select class="form-select" id="jobSector" required>
+                                <option value="">Select sector</option>
+                                <option value="Government">Government</option>
+                                <option value="Private">Private</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Education">Education</option>
+                                <option value="Agriculture">Agriculture</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="minSalary" class="form-label">Minimum Salary (₹)</label>
+                            <input type="number" class="form-control" id="minSalary" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="maxSalary" class="form-label">Maximum Salary (₹)</label>
+                            <input type="number" class="form-control" id="maxSalary" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="experienceLevel" class="form-label">Experience Level</label>
+                            <select class="form-select" id="experienceLevel" required>
+                                <option value="">Select level</option>
+                                <option value="Entry Level">Entry Level</option>
+                                <option value="Mid Level">Mid Level</option>
+                                <option value="Senior Level">Senior Level</option>
+                                <option value="Executive">Executive</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="deadline" class="form-label">Application Deadline</label>
+                            <input type="date" class="form-control" id="deadline" required>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="button" class="btn btn-secondary" onclick="showView('dashboard')">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Post Job</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- About View -->
+    <div id="aboutView" class="view-section">
+        <div class="container my-5">
+            <h1 class="mb-4">About PGRKAM</h1>
+            <div class="card">
+                <div class="card-body">
+                    <p class="card-text">PGRKAM is the Punjab Government's official employment portal designed to connect job seekers with employers across the state. Our mission is to reduce unemployment and underemployment by providing a centralized platform for job opportunities.</p>
+                    <p class="card-text">Launched in 2023, PGRKAM aims to bridge the gap between job seekers and employers by providing real-time employment data, skill assessment tools, and training resources.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact View -->
+    <div id="contactView" class="view-section">
+        <div class="container my-5">
+            <h1 class="mb-4">Contact Us</h1>
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">PGRKAM Support Team</h5>
+                    <p class="card-text">For any inquiries or support, please contact us:</p>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item"><i class="bi bi-envelope me-2"></i> support@pgrkam.punjab.gov.in</li>
+                        <li class="list-group-item"><i class="bi bi-telephone me-2"></i> +91-172-1234567</li>
+                        <li class="list-group-item"><i class="bi bi-geo-alt me-2"></i> Punjab Civil Secretariat, Chandigarh</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backend Console (for demonstration) -->
+    <div class="backend-toggle">
+        <button class="btn btn-dark" onclick="toggleBackendConsole()">
+            <i class="bi bi-terminal"></i> Backend Console
+        </button>
+    </div>
+    
+    <div id="backendConsole" class="position-fixed bottom-0 start-0 m-3 backend-console" style="display: none; width: 400px;">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span>Backend Console</span>
+            <button class="btn btn-sm btn-outline-light" onclick="clearConsole()">Clear</button>
+        </div>
+        <div id="consoleOutput"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>PGRKAM</h5>
+                    <p>Punjab Government's official employment portal</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="showView('jobs')" class="text-white">Job Opportunities</a></li>
+                        <li><a href="#" onclick="showView('about')" class="text-white">About Us</a></li>
+                        <li><a href="#" onclick="showView('contact')" class="text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Resources</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">FAQ</a></li>
+                        <li><a href="#" class="text-white">Terms of Service</a></li>
+                        <li><a href="#" class="text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-white">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 PGRKAM - Punjab Government. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // ===== BACKEND SIMULATION =====
+        
+        // Simulated database
+        let users = [
+            { id: 1, name: 'Admin User', email: 'admin@pgrkam.in', password: 'admin123', role: 'admin' },
+            { id: 2, name: 'Employer Org', email: 'employer@company.in', password: 'employer123', role: 'employer', organization: 'Punjab Tech Solutions' },
+            { id: 3, name: 'Job Seeker', email: 'seeker@example.in', password: 'seeker123', role: 'jobseeker', skills: ['JavaScript', 'React', 'Node.js'] }
+        ];
+        
+        let jobs = [
+            {
+                id: 1,
+                title: 'Software Developer',
+                description: 'We are looking for a skilled software developer with experience in web technologies. The ideal candidate will have strong problem-solving skills and the ability to work in a team environment.',
+                location: 'Chandigarh',
+                sector: 'Private',
+                salary: { min: 50000, max: 70000, currency: 'INR' },
+                experienceLevel: 'Mid Level',
+                employerId: 2,
+                applicationDeadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
+                createdAt: new Date(),
+                isActive: true
+            },
+            {
+                id: 2,
+                title: 'Agriculture Officer',
+                description: 'Government position for agriculture department with focus on sustainable farming practices. Candidates should have a degree in agriculture or related field.',
+                location: 'Ludhiana',
+                sector: 'Government',
+                salary: { min: 40000, max: 60000, currency: 'INR' },
+                experienceLevel: 'Entry Level',
+                employerId: 1,
+                applicationDeadline: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000),
+                createdAt: new Date(),
+                isActive: true
+            },
+            {
+                id: 3,
+                title: 'Healthcare Assistant',
+                description: 'Part-time position at district hospital assisting medical staff with patient care and administrative tasks. Previous healthcare experience preferred.',
+                location: 'Amritsar',
+                sector: 'Healthcare',
+                salary: { min: 25000, max: 35000, currency: 'INR' },
+                experienceLevel: 'Entry Level',
+                employerId: 1,
+                applicationDeadline: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000),
+                createdAt: new Date(),
+                isActive: true
+            }
+        ];
+        
+        let applications = [
+            { id: 1, jobId: 1, userId: 3, status: 'Applied', appliedAt: new Date() },
+            { id: 2, jobId: 2, userId: 3, status: 'Under Review', appliedAt: new Date() }
+        ];
+        
+        // Backend API simulation
+        const backendAPI = {
+            // User operations
+            authenticateUser: (email, password) => {
+                logToConsole(`API: Authenticating user ${email}`);
+                const user = users.find(u => u.email === email && u.password === password);
+                if (user) {
+                    logToConsole(`API: Authentication successful for ${email}`);
+                    return { success: true, user };
+                } else {
+                    logToConsole(`API: Authentication failed for ${email}`);
+                    return { success: false, message: 'Invalid credentials' };
+                }
+            },
+            
+            registerUser: (userData) => {
+                logToConsole(`API: Registering new user ${userData.email}`);
+                // Check if user already exists
+                if (users.some(u => u.email === userData.email)) {
+                    logToConsole(`API: Registration failed - email already exists`);
+                    return { success: false, message: 'Email already registered' };
+                }
+                
+                // Create new user
+                const newUser = {
+                    id: users.length + 1,
+                    ...userData
+                };
+                
+                users.push(newUser);
+                logToConsole(`API: Registration successful for ${userData.email}`);
+                return { success: true, user: newUser };
+            },
+            
+            // Job operations
+            getJobs: (filters = {}) => {
+                logToConsole(`API: Fetching jobs with filters`, filters);
+                let filteredJobs = [...jobs];
+                
+                if (filters.location) {
+                    filteredJobs = filteredJobs.filter(job => 
+                        job.location.toLowerCase().includes(filters.location.toLowerCase())
+                    );
+                }
+                
+                if (filters.sector) {
+                    filteredJobs = filteredJobs.filter(job => job.sector === filters.sector);
+                }
+                
+                if (filters.experience) {
+                    filteredJobs = filteredJobs.filter(job => job.experienceLevel === filters.experience);
+                }
+                
+                logToConsole(`API: Returning ${filteredJobs.length} jobs`);
+                return { success: true, jobs: filteredJobs };
+            },
+            
+            getJobById: (jobId) => {
+                logToConsole(`API: Fetching job with ID ${jobId}`);
+                const job = jobs.find(j => j.id === parseInt(jobId));
+                if (job) {
+                    logToConsole(`API: Job found`);
+                    return { success: true, job };
+                } else {
+                    logToConsole(`API: Job not found`);
+                    return { success: false, message: 'Job not found' };
+                }
+            },
+            
+            createJob: (jobData, employerId) => {
+                logToConsole(`API: Creating new job by employer ${employerId}`);
+                const newJob = {
+                    id: jobs.length + 1,
+                    ...jobData,
+                    employerId: parseInt(employerId),
+                    createdAt: new Date(),
+                    isActive: true
+                };
+                
+                jobs.push(newJob);
+                logToConsole(`API: Job created successfully with ID ${newJob.id}`);
+                return { success: true, job: newJob };
+            },
+            
+            // Application operations
+            getApplications: (filters = {}) => {
+                logToConsole(`API: Fetching applications with filters`, filters);
+                let filteredApplications = [...applications];
+                
+                if (filters.userId) {
+                    filteredApplications = filteredApplications.filter(app => app.userId === parseInt(filters.userId));
+                }
+                
+                if (filters.jobId) {
+                    filteredApplications = filteredApplications.filter(app => app.jobId === parseInt(filters.jobId));
+                }
+                
+                if (filters.employerId) {
+                    const employerJobs = jobs.filter(job => job.employerId === parseInt(filters.employerId));
+                    filteredApplications = filteredApplications.filter(app => 
+                        employerJobs.some(job => job.id === app.jobId)
+                    );
+                }
+                
+                logToConsole(`API: Returning ${filteredApplications.length} applications`);
+                return { success: true, applications: filteredApplications };
+            },
+            
+            createApplication: (jobId, userId) => {
+                logToConsole(`API: Creating application for job ${jobId} by user ${userId}`);
+                
+                // Check if already applied
+                if (applications.some(app => app.jobId === parseInt(jobId) && app.userId === parseInt(userId))) {
+                    logToConsole(`API: Application already exists`);
+                    return { success: false, message: 'Already applied to this job' };
+                }
+                
+                const newApplication = {
+                    id: applications.length + 1,
+                    jobId: parseInt(jobId),
+                    userId: parseInt(userId),
+                    status: 'Applied',
+                    appliedAt: new Date()
+                };
+                
+                applications.push(newApplication);
+                logToConsole(`API: Application created successfully with ID ${newApplication.id}`);
+                return { success: true, application: newApplication };
+            },
+            
+            // Admin operations
+            getUsers: () => {
+                logToConsole(`API: Fetching all users`);
+                return { success: true, users };
+            },
+            
+            getStats: () => {
+                logToConsole(`API: Fetching system statistics`);
+                const stats = {
+                    totalUsers: users.length,
+                    totalJobs: jobs.length,
+                    activeJobs: jobs.filter(j => j.isActive).length,
+                    totalApplications: applications.length,
+                    jobsBySector: {}
+                };
+                
+                jobs.forEach(job => {
+                    stats.jobsBySector[job.sector] = (stats.jobsBySector[job.sector] || 0) + 1;
+                });
+                
+                logToConsole(`API: Statistics fetched`, stats);
+                return { success: true, stats };
+            }
+        };
+        
+        // Console logging for backend operations
+        function logToConsole(message, data = null) {
+            const consoleOutput = document.getElementById('consoleOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `<span class="text-info">[${timestamp}]</span> ${message}`;
+            
+            if (data) {
+                const dataElement = document.createElement('div');
+                dataElement.innerHTML = `<span class="text-warning">${JSON.stringify(data)}</span>`;
+                dataElement.style.marginLeft = '20px';
+                logEntry.appendChild(dataElement);
+            }
+            
+            consoleOutput.appendChild(logEntry);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+        
+        function clearConsole() {
+            document.getElementById('consoleOutput').innerHTML = '';
+        }
+        
+        function toggleBackendConsole() {
+            const console = document.getElementById('backendConsole');
+            console.style.display = console.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // ===== FRONTEND APPLICATION =====
+        
+        // Current user state
+        let currentUser = null;
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in (from localStorage)
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserInterface();
+                logToConsole(`Frontend: User ${currentUser.name} loaded from storage`);
+            }
+            
+            // Set up event listeners
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('jobFilterForm').addEventListener('submit', handleJobFilter);
+            document.getElementById('postJobForm').addEventListener('submit', handlePostJob);
+            document.getElementById('role').addEventListener('change', handleRoleChange);
+            
+            // Load initial data
+            loadFeaturedJobs();
+            loadJobs();
+        });
+        
+        // View management
+        function showView(viewName) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(view => {
+                view.classList.remove('active');
+            });
+            
+            // Show selected view
+            document.getElementById(viewName + 'View').classList.add('active');
+            
+            // Load view-specific data
+            if (viewName === 'home') {
+                loadFeaturedJobs();
+            } else if (viewName === 'jobs') {
+                loadJobs();
+            } else if (viewName === 'dashboard') {
+                loadDashboard();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Update UI based on login status
+        function updateUserInterface() {
+            const userNav = document.getElementById('userNav');
+            userNav.innerHTML = '';
+            
+            if (currentUser) {
+                // User is logged in
+                const dropdown = document.createElement('div');
+                dropdown.className = 'nav-item dropdown';
+                dropdown.innerHTML = `
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                        ${currentUser.name}
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" onclick="showView('dashboard')">Dashboard</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()">Logout</a></li>
+                    </ul>
+                `;
+                userNav.appendChild(dropdown);
+                
+                // Show/hide post job button based on role
+                const postJobBtn = document.getElementById('postJobBtn');
+                if (currentUser.role === 'employer' || currentUser.role === 'admin') {
+                    postJobBtn.style.display = 'block';
+                } else {
+                    postJobBtn.style.display = 'none';
+                }
+            } else {
+                // User is not logged in
+                userNav.innerHTML = `
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showView('login')">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showView('register')">Register</a>
+                    </li>
+                `;
+            }
+        }
+        
+        // Authentication functions
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Call backend API
+            const result = backendAPI.authenticateUser(email, password);
+            
+            if (result.success) {
+                currentUser = result.user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUserInterface();
+                showView('dashboard');
+            } else {
+                // Show error
+                const errorDiv = document.getElementById('loginError');
+                errorDiv.textContent = result.message;
+                errorDiv.style.display = 'block';
+            }
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            const organization = document.getElementById('organization').value;
+            const skills = document.getElementById('skills').value;
+            
+            // Prepare user data
+            const userData = {
+                name,
+                email,
+                password,
+                role,
+                organization: role === 'employer' ? organization : null,
+                skills: role === 'jobseeker' ? skills.split(',').map(s => s.trim()) : []
+            };
+            
+            // Call backend API
+            const result = backendAPI.registerUser(userData);
+            
+            if (result.success) {
+                currentUser = result.user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateUserInterface();
+                showView('dashboard');
+            } else {
+                // Show error
+                const errorDiv = document.getElementById('registerError');
+                errorDiv.textContent = result.message;
+                errorDiv.style.display = 'block';
+            }
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            showView('home');
+            logToConsole(`Frontend: User logged out`);
+        }
+        
+        // Job functions
+        function loadFeaturedJobs() {
+            const featuredJobsContainer = document.getElementById('featuredJobs');
+            featuredJobsContainer.innerHTML = '';
+            
+            // Call backend API
+            const result = backendAPI.getJobs();
+            
+            if (result.success) {
+                const featuredJobs = result.jobs.filter(job => job.isActive).slice(0, 3);
+                
+                featuredJobs.forEach(job => {
+                    const employer = users.find(u => u.id === job.employerId);
+                    const jobCard = document.createElement('div');
+                    jobCard.className = 'col-md-4 mb-4';
+                    jobCard.innerHTML = `
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">${job.title}</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">${job.location} • ${job.sector}</h6>
+                                <p class="card-text">${job.description.substring(0, 100)}...</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="badge bg-success">${job.experienceLevel}</span>
+                                    <a href="#" onclick="showJobDetails(${job.id})" class="btn btn-sm btn-outline-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    featuredJobsContainer.appendChild(jobCard);
+                });
+            }
+        }
+        
+        function loadJobs() {
+            const jobsListContainer = document.getElementById('jobsList');
+            jobsListContainer.innerHTML = '';
+            
+            const location = document.getElementById('location').value.toLowerCase();
+            const sector = document.getElementById('sector').value;
+            const experience = document.getElementById('experience').value;
+            
+            // Call backend API with filters
+            const result = backendAPI.getJobs({ location, sector, experience });
+            
+            if (result.success) {
+                const filteredJobs = result.jobs;
+                document.getElementById('jobCount').textContent = `${filteredJobs.length} job opportunities found`;
+                
+                if (filteredJobs.length === 0) {
+                    jobsListContainer.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <i class="bi bi-search fs-1 text-muted"></i>
+                            <h4 class="mt-3">No jobs found</h4>
+                            <p class="text-muted">Try adjusting your filters</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                filteredJobs.forEach(job => {
+                    const employer = users.find(u => u.id === job.employerId);
+                    const jobCard = document.createElement('div');
+                    jobCard.className = 'col-md-4 mb-4';
+                    jobCard.innerHTML = `
+                        <div class="card job-card h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">${job.title}</h5>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-primary">${job.sector}</span>
+                                    <span class="badge bg-info">${job.experienceLevel}</span>
+                                </div>
+                                <p class="card-text">${job.description.substring(0, 100)}...</p>
+                                <div class="mb-3">
+                                    <div class="d-flex align-items-center mb-1">
+                                        <i class="bi bi-geo-alt me-2"></i>
+                                        <span>${job.location}</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-currency-rupee me-2"></i>
+                                        <span>${job.salary.min} - ${job.salary.max}</span>
+                                    </div>
+                                </div>
+                                <a href="#" onclick="showJobDetails(${job.id})" class="btn btn-sm btn-outline-primary w-100">View Details</a>
+                            </div>
+                        </div>
+                    `;
+                    jobsListContainer.appendChild(jobCard);
+                });
+            }
+        }
+        
+        function handleJobFilter(e) {
+            e.preventDefault();
+            loadJobs();
+        }
+        
+        function showJobDetails(jobId) {
+            // Call backend API
+            const result = backendAPI.getJobById(jobId);
+            
+            if (result.success) {
+                const job = result.job;
+                const employer = users.find(u => u.id === job.employerId);
+                let userApplication = null;
+                
+                if (currentUser) {
+                    const appResult = backendAPI.getApplications({ userId: currentUser.id, jobId: jobId });
+                    if (appResult.success && appResult.applications.length > 0) {
+                        userApplication = appResult.applications[0];
+                    }
+                }
+                
+                const jobDetailsContent = document.getElementById('jobDetailsContent');
+                jobDetailsContent.innerHTML = `
+                    <div class="job-header">
+                        <h1>${job.title}</h1>
+                        <div class="d-flex flex-wrap mt-3">
+                            <div class="me-4 mb-2">
+                                <i class="bi bi-building"></i> ${employer ? employer.organization : 'Punjab Government'}
+                            </div>
+                            <div class="me-4 mb-2">
+                                <i class="bi bi-geo-alt"></i> ${job.location}
+                            </div>
+                            <div class="me-4 mb-2">
+                                <i class="bi bi-briefcase"></i> ${job.experienceLevel}
+                            </div>
+                            <div class="me-4 mb-2">
+                                <i class="bi bi-currency-rupee"></i> ${job.salary.min} - ${job.salary.max}
+                            </div>
+                            <div class="mb-2">
+                                <i class="bi bi-calendar-event"></i> Apply by: ${job.applicationDeadline.toLocaleDateString()}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">Job Description</h5>
+                                    <p>${job.description}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">About the Employer</h5>
+                                    ${employer ? `
+                                        <p><strong>Name:</strong> ${employer.name}</p>
+                                        <p><strong>Organization:</strong> ${employer.organization}</p>
+                                        <p><strong>Email:</strong> ${employer.email}</p>
+                                    ` : '<p>Punjab Government Department</p>'}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card apply-section">
+                                <div class="card-body">
+                                    <h5 class="card-title">Apply for this Position</h5>
+                                    
+                                    ${currentUser ? `
+                                        ${currentUser.role === 'jobseeker' ? `
+                                            ${userApplication ? `
+                                                <div class="alert alert-info">
+                                                    You have already applied for this job on ${userApplication.appliedAt.toLocaleDateString()}.
+                                                    <br>Status: ${userApplication.status}
+                                                </div>
+                                            ` : `
+                                                <button onclick="applyForJob(${job.id})" class="btn btn-success w-100">Apply Now</button>
+                                            `}
+                                        ` : `
+                                            <div class="alert alert-warning">
+                                                Only job seekers can apply for positions.
+                                            </div>
+                                        `}
+                                    ` : `
+                                        <div class="alert alert-info">
+                                            Please <a href="#" onclick="showView('login')">login</a> or <a href="#" onclick="showView('register')">register</a> to apply for this job.
+                                        </div>
+                                    `}
+                                    
+                                    <div class="mt-4">
+                                        <h6>Share this job:</h6>
+                                        <div class="d-flex">
+                                            <a href="#" class="btn btn-sm btn-outline-primary me-2"><i class="bi bi-facebook"></i></a>
+                                            <a href="#" class="btn btn-sm btn-outline-info me-2"><i class="bi bi-twitter"></i></a>
+                                            <a href="#" class="btn btn-sm btn-outline-danger"><i class="bi bi-linkedin"></i></a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card mt-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">Job Information</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <span>Posted Date:</span>
+                                            <span>${job.createdAt.toLocaleDateString()}</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <span>Application Deadline:</span>
+                                            <span>${job.applicationDeadline.toLocaleDateString()}</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <span>Employment Type:</span>
+                                            <span>Full-time</span>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <span>Salary:</span>
+                                            <span>₹${job.salary.min} - ₹${job.salary.max}</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                showView('jobDetails');
+            }
+        }
+        
+        function applyForJob(jobId) {
+            if (!currentUser || currentUser.role !== 'jobseeker') return;
+            
+            // Call backend API
+            const result = backendAPI.createApplication(jobId, currentUser.id);
+            
+            if (result.success) {
+                showJobDetails(jobId);
+            } else {
+                alert(result.message);
+            }
+        }
+        
+        // Dashboard functions
+        function loadDashboard() {
+            if (!currentUser) {
+                showView('login');
+                return;
+            }
+            
+            // Update sidebar based on role
+            const sidebar = document.getElementById('dashboardSidebar');
+            sidebar.innerHTML = '';
+            
+            if (currentUser.role === 'admin') {
+                sidebar.innerHTML = `
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="loadAdminDashboard(); return false;">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadAdminUsers(); return false;">
+                            <i class="bi bi-people me-2"></i> Manage Users
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadAdminJobs(); return false;">
+                            <i class="bi bi-briefcase me-2"></i> Manage Jobs
+                        </a>
+                    </li>
+                `;
+                loadAdminDashboard();
+            } else if (currentUser.role === 'employer') {
+                sidebar.innerHTML = `
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="loadEmployerDashboard(); return false;">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showView('post-job'); return false;">
+                            <i class="bi bi-plus-circle me-2"></i> Post a Job
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadEmployerJobs(); return false;">
+                            <i class="bi bi-briefcase me-2"></i> My Jobs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadEmployerApplications(); return false;">
+                            <i class="bi bi-people me-2"></i> Applications
+                        </a>
+                    </li>
+                `;
+                loadEmployerDashboard();
+            } else {
+                sidebar.innerHTML = `
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="loadJobseekerDashboard(); return false;">
+                            <i class="bi bi-speedometer2 me-2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showView('jobs'); return false;">
+                            <i class="bi bi-search me-2"></i> Find Jobs
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadJobseekerApplications(); return false;">
+                            <i class="bi bi-file-earmark-text me-2"></i> My Applications
+                        </a>
+                    </li>
+                `;
+                loadJobseekerDashboard();
+            }
+        }
+        
+        function loadAdminDashboard() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            // Call backend API for stats
+            const statsResult = backendAPI.getStats();
+            
+            if (statsResult.success) {
+                const stats = statsResult.stats;
+                
+                dashboardContent.innerHTML = `
+                    <h2 class="mb-4">Admin Dashboard</h2>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h6 class="card-subtitle text-muted">Total Users</h6>
+                                            <h3 class="card-title">${stats.totalUsers}</h3>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="bi bi-people fs-1 text-primary"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h6 class="card-subtitle text-muted">Total Jobs</h6>
+                                            <h3 class="card-title">${stats.totalJobs}</h3>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="bi bi-briefcase fs-1 text-success"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h6 class="card-subtitle text-muted">Active Jobs</h6>
+                                            <h3 class="card-title">${stats.activeJobs}</h3>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="bi bi-check-circle fs-1 text-info"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-3">
+                            <div class="card stat-card">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <div>
+                                            <h6 class="card-subtitle text-muted">Applications</h6>
+                                            <h3 class="card-title">${stats.totalApplications}</h3>
+                                        </div>
+                                        <div class="align-self-center">
+                                            <i class="bi bi-file-earmark-text fs-1 text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Recent Job Postings</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Title</th>
+                                                    <th>Employer</th>
+                                                    <th>Posted</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${jobs.slice(0, 5).map(job => {
+                                                    const employer = users.find(u => u.id === job.employerId);
+                                                    return `
+                                                        <tr>
+                                                            <td>${job.title}</td>
+                                                            <td>${employer ? employer.name : 'N/A'}</td>
+                                                            <td>${job.createdAt.toLocaleDateString()}</td>
+                                                        </tr>
+                                                    `;
+                                                }).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Quick Actions</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <a href="#" onclick="showView('post-job')" class="btn btn-primary">Post a New Job</a>
+                                        <a href="#" onclick="loadAdminUsers()" class="btn btn-outline-primary">Manage Users</a>
+                                        <a href="#" onclick="loadAdminJobs()" class="btn btn-outline-primary">Manage Jobs</a>
+                                        <a href="#" class="btn btn-outline-primary">Generate Reports</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        function loadEmployerDashboard() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            // Get employer's jobs
+            const jobsResult = backendAPI.getJobs();
+            const employerJobs = jobsResult.success ? 
+                jobsResult.jobs.filter(job => job.employerId === currentUser.id) : [];
+            
+            // Get applications for employer's jobs
+            const appsResult = backendAPI.getApplications({ employerId: currentUser.id });
+            const jobApplications = appsResult.success ? appsResult.applications : [];
+            
+            dashboardContent.innerHTML = `
+                <h2 class="mb-4">Employer Dashboard</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Active Jobs</h6>
+                                        <h3 class="card-title">${employerJobs.filter(j => j.isActive).length}</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-briefcase fs-1 text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Total Applications</h6>
+                                        <h3 class="card-title">${jobApplications.length}</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-file-earmark-text fs-1 text-success"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Pending Review</h6>
+                                        <h3 class="card-title">${jobApplications.filter(a => a.status === 'Applied').length}</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-hourglass-split fs-1 text-warning"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">My Job Postings</h5>
+                                <a href="#" onclick="showView('post-job')" class="btn btn-sm btn-primary">Post New Job</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Title</th>
+                                                <th>Location</th>
+                                                <th>Applications</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${employerJobs.map(job => {
+                                                const appCount = jobApplications.filter(a => a.jobId === job.id).length;
+                                                return `
+                                                    <tr>
+                                                        <td><a href="#" onclick="showJobDetails(${job.id})">${job.title}</a></td>
+                                                        <td>${job.location}</td>
+                                                        <td>${appCount}</td>
+                                                        <td>
+                                                            ${job.isActive ? 
+                                                                '<span class="badge bg-success">Active</span>' : 
+                                                                '<span class="badge bg-secondary">Inactive</span>'}
+                                                        </td>
+                                                    </tr>
+                                                `;
+                                            }).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Recent Applications</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Job</th>
+                                                <th>Applicant</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${jobApplications.slice(0, 5).map(app => {
+                                                const job = jobs.find(j => j.id === app.jobId);
+                                                const applicant = users.find(u => u.id === app.userId);
+                                                return `
+                                                    <tr>
+                                                        <td>${job ? job.title : 'N/A'}</td>
+                                                        <td>${applicant ? applicant.name : 'N/A'}</td>
+                                                        <td>
+                                                            ${app.status === 'Applied' ? 
+                                                                '<span class="badge bg-info">Applied</span>' : 
+                                                                app.status === 'Under Review' ? 
+                                                                '<span class="badge bg-warning">Under Review</span>' :
+                                                                `<span class="badge bg-success">${app.status}</span>`}
+                                                        </td>
+                                                        <td>${app.appliedAt.toLocaleDateString()}</td>
+                                                    </tr>
+                                                `;
+                                            }).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function loadJobseekerDashboard() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            // Get user's applications
+            const appsResult = backendAPI.getApplications({ userId: currentUser.id });
+            const userApplications = appsResult.success ? appsResult.applications : [];
+            
+            // Get recommended jobs (jobs not applied to)
+            const jobsResult = backendAPI.getJobs();
+            const recommendedJobs = jobsResult.success ? 
+                jobsResult.jobs.filter(j => 
+                    j.isActive && !userApplications.some(a => a.jobId === j.id)
+                ) : [];
+            
+            dashboardContent.innerHTML = `
+                <h2 class="mb-4">Job Seeker Dashboard</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Applications</h6>
+                                        <h3 class="card-title">${userApplications.length}</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-file-earmark-text fs-1 text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Under Review</h6>
+                                        <h3 class="card-title">${userApplications.filter(a => a.status === 'Under Review').length}</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-hourglass-split fs-1 text-warning"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card stat-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-subtitle text-muted">Recommended Jobs</h6>
+                                        <h3 class="card-title">${recommendedJobs.length}</h3>
+                                    </div>
+                                    <div class="align-self-center">
+                                        <i class="bi bi-briefcase fs-1 text-success"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">My Applications</h5>
+                            </div>
+                            <div class="card-body">
+                                ${userApplications.length === 0 ? 
+                                    '<p class="text-muted">You haven\'t applied to any jobs yet.</p>' +
+                                    '<a href="#" onclick="showView(\'jobs\')" class="btn btn-sm btn-primary">Browse Jobs</a>' :
+                                    `<div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Job</th>
+                                                    <th>Status</th>
+                                                    <th>Applied</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${userApplications.map(app => {
+                                                    const job = jobs.find(j => j.id === app.jobId);
+                                                    return `
+                                                        <tr>
+                                                            <td><a href="#" onclick="showJobDetails(${app.jobId})">${job ? job.title : 'N/A'}</a></td>
+                                                            <td>
+                                                                ${app.status === 'Applied' ? 
+                                                                    '<span class="badge bg-info">Applied</span>' : 
+                                                                    app.status === 'Under Review' ? 
+                                                                    '<span class="badge bg-warning">Under Review</span>' :
+                                                                    `<span class="badge bg-success">${app.status}</span>`}
+                                                            </td>
+                                                            <td>${app.appliedAt.toLocaleDateString()}</td>
+                                                        </tr>
+                                                    `;
+                                                }).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>`}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Recommended Jobs</h5>
+                                <a href="#" onclick="showView('jobs')" class="btn btn-sm btn-primary">View All</a>
+                            </div>
+                            <div class="card-body">
+                                ${recommendedJobs.length === 0 ? 
+                                    '<p class="text-muted">No recommended jobs at this time.</p>' :
+                                    recommendedJobs.slice(0, 3).map(job => `
+                                        <div class="card mb-3">
+                                            <div class="card-body">
+                                                <h6 class="card-title">${job.title}</h6>
+                                                <div class="d-flex justify-content-between mb-2">
+                                                    <span class="badge bg-primary">${job.sector}</span>
+                                                    <span class="badge bg-info">${job.experienceLevel}</span>
+                                                </div>
+                                                <p class="card-text">${job.description.substring(0, 80)}...</p>
+                                                <a href="#" onclick="showJobDetails(${job.id})" class="btn btn-sm btn-outline-primary">View Details</a>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Post job function
+        function handlePostJob(e) {
+            e.preventDefault();
+            
+            if (!currentUser || (currentUser.role !== 'employer' && currentUser.role !== 'admin')) {
+                return;
+            }
+            
+            const title = document.getElementById('jobTitle').value;
+            const description = document.getElementById('jobDescription').value;
+            const location = document.getElementById('jobLocation').value;
+            const sector = document.getElementById('jobSector').value;
+            const minSalary = parseInt(document.getElementById('minSalary').value);
+            const maxSalary = parseInt(document.getElementById('maxSalary').value);
+            const experienceLevel = document.getElementById('experienceLevel').value;
+            const deadline = new Date(document.getElementById('deadline').value);
+            
+            const jobData = {
+                title,
+                description,
+                location,
+                sector,
+                salary: { min: minSalary, max: maxSalary, currency: 'INR' },
+                experienceLevel,
+                applicationDeadline: deadline
+            };
+            
+            // Call backend API
+            const result = backendAPI.createJob(jobData, currentUser.id);
+            
+            if (result.success) {
+                showView('dashboard');
+            } else {
+                alert('Failed to post job: ' + result.message);
+            }
+        }
+        
+        // Helper functions
+        function handleRoleChange() {
+            const role = document.getElementById('role').value;
+            const employerFields = document.getElementById('employerFields');
+            const jobseekerFields = document.getElementById('jobseekerFields');
+            
+            if (role === 'employer') {
+                employerFields.style.display = 'block';
+                jobseekerFields.style.display = 'none';
+            } else if (role === 'jobseeker') {
+                employerFields.style.display = 'none';
+                jobseekerFields.style.display = 'block';
+            } else {
+                employerFields.style.display = 'none';
+                jobseekerFields.style.display = 'none';
+            }
+        }
+        
+        // Placeholder functions for admin views
+        function loadAdminUsers() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            // Call backend API
+            const result = backendAPI.getUsers();
+            
+            if (result.success) {
+                dashboardContent.innerHTML = `
+                    <h2 class="mb-4">Manage Users</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th>Organization</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${result.users.map(user => `
+                                            <tr>
+                                                <td>${user.id}</td>
+                                                <td>${user.name}</td>
+                                                <td>${user.email}</td>
+                                                <td>
+                                                    ${user.role === 'admin' ? 
+                                                        '<span class="badge bg-danger">Admin</span>' : 
+                                                        user.role === 'employer' ? 
+                                                        '<span class="badge bg-primary">Employer</span>' :
+                                                        '<span class="badge bg-success">Job Seeker</span>'}
+                                                </td>
+                                                <td>${user.organization || '-'}</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline-primary me-1">
+                                                        <i class="bi bi-eye"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        function loadAdminJobs() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            // Call backend API
+            const jobsResult = backendAPI.getJobs();
+            
+            if (jobsResult.success) {
+                dashboardContent.innerHTML = `
+                    <h2 class="mb-4">Manage Jobs</h2>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Title</th>
+                                            <th>Employer</th>
+                                            <th>Location</th>
+                                            <th>Sector</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${jobsResult.jobs.map(job => {
+                                            const employer = users.find(u => u.id === job.employerId);
+                                            return `
+                                                <tr>
+                                                    <td>${job.id}</td>
+                                                    <td>${job.title}</td>
+                                                    <td>${employer ? employer.name : 'N/A'}</td>
+                                                    <td>${job.location}</td>
+                                                    <td>${job.sector}</td>
+                                                    <td>
+                                                        ${job.isActive ? 
+                                                            '<span class="badge bg-success">Active</span>' : 
+                                                            '<span class="badge bg-secondary">Inactive</span>'}
+                                                    </td>
+                                                    <td>
+                                                        <a href="#" onclick="showJobDetails(${job.id})" class="btn btn-sm btn-outline-primary me-1">
+                                                            <i class="bi bi-eye"></i>
+                                                        </a>
+                                                        <button class="btn btn-sm btn-outline-warning me-1">
+                                                            <i class="bi bi-pencil"></i>
+                                                        </button>
+                                                        <button class="btn btn-sm btn-outline-danger">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            `;
+                                        }).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        function loadEmployerJobs() {
+            loadEmployerDashboard();
+        }
+        
+        function loadEmployerApplications() {
+            loadEmployerDashboard();
+        }
+        
+        function loadJobseekerApplications() {
+            loadJobseekerDashboard();
+        }
+    </script>
+</body>
+</html>
